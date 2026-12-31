@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Urjita</title>
+  <style>
+    :root {
+      --bg: #080713;
+      --card: rgba(255, 255, 255, 0.065);
+      --border: rgba(255, 255, 255, 0.14);
+      --gold: #ffd166;
+      --rose: #ff6b95;
+      --text: #f7f6fb;
+      --muted: #bbb9ce;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f1638 0%, var(--bg) 68%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 450px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px 22px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+      text-align: center;
+    }
+
+    .progress {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      flex: 1;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      transition: background 0.3s ease;
+    }
+
+    .dot.active {
+      background: linear-gradient(90deg, var(--gold), var(--rose));
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.42s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 29px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 22px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.3);
+    }
+
+    .envelope {
+      width: 122px;
+      height: 84px;
+      margin: 24px auto 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff7aa2, #ff4f7d);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(255, 79, 125, 0.38);
+      transition: transform 0.2s ease;
+    }
+
+    .envelope:hover {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .btn {
+      margin-top: 20px;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), #ff9e4f);
+      color: #161221;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .cards {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+      text-align: left;
+    }
+
+    .flip-card {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .flip-card.open {
+      background: rgba(255, 209, 102, 0.1);
+      border-color: rgba(255, 209, 102, 0.45);
+    }
+
+    .flip-card strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .flip-card span {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .letter-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      text-align: left;
+      max-height: 290px;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .signoff {
+      margin-top: 12px;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--gold);
+      line-height: 1.5;
+    }
+
+    .choice-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+      position: relative;
+      min-height: 50px;
+    }
+
+    .choice-row .btn {
+      margin-top: 0;
+    }
+
+    .love-banner {
+      display: none;
+      margin-top: 22px;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: lovePop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .love-banner.show {
+      display: block;
+    }
+
+    @keyframes lovePop {
+      from {
+        opacity: 0;
+        transform: scale(0.75);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+
+  <main class="shell">
+    <div class="progress" id="progress"></div>
+
+    <section class="screen active">
+      <div class="eyebrow">Chapter One &middot; Into 2027</div>
+      <h1>Happy New Year, Urjita</h1>
+      <p>Could have sent a normal midnight text, obviously didn't. Starting 2027 with you already feels like an unfair head start.</p>
+      <div class="pill">Best plot twist of late 2026</div>
+      <div class="envelope" id="openBtn" title="Tap to open">&#128140;</div>
+      <p style="font-size: 12.5px;">Tap the envelope to open</p>
+    </section>
+
+    <section class="screen">
+      <div class="eyebrow">Right at the start</div>
+      <h2>Tap each card to unlock</h2>
+      <p>Three things worth saying as our first year together begins.</p>
+      <div class="cards" id="cardList"></div>
+      <button class="btn" data-next>Read the note &rarr;</button>
+    </section>
+
+    <section class="screen">
+      <div class="eyebrow">For Urjita</div>
+      <h2>Starting 2027 with you</h2>
+      <div class="letter-box" id="letterText"></div>
+      <div class="signoff">&mdash; Sampad</div>
+      <button class="btn" data-next>One final question &rarr;</button>
+    </section>
+
+    <section class="screen">
+      <div class="eyebrow">2027 starter pack</div>
+      <h2>Ready to turn this brand-new start into our favorite year yet?</h2>
+      <p id="finalReply">Fair warning: the "Nope" button refuses to cooperate.</p>
+      <div class="love-banner" id="loveBanner">HAPPY 2027</div>
+      <div class="choice-row" id="choiceRow">
+        <button class="btn" id="yesBtn">Count me in</button>
+        <button class="btn btn-ghost" id="noBtn">Nope</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CARDS = [
+      {
+        label: "Best late-entry plot twist",
+        text: "Most people wait until January 1st for something good to begin. Somehow you showed up right before the year ended and stole the whole spotlight."
+      },
+      {
+        label: "My favorite part so far",
+        text: "Getting to know you—the random chats, the easy laughs, and how fast talking to you became the part of the day I look forward to most."
+      },
+      {
+        label: "Rule for 2027",
+        text: "No rushing, no pretending—just taking our time, making our first real memories together, and seeing how good this gets."
+      }
+    ];
+
+    const LETTER =
+      "Urjita,\n\n" +
+      "We're still right at the beginning of whatever this is becoming, and honestly, that's my favorite part. Most New Years start with a long list of resolutions people forget by February—mine just happens to start with you.\n\n" +
+      "I don't have years of throwbacks or a hundred photos of us to put on a screen yet, and I kind of love that. It means 2027 gets to be the year we actually fill it up—first proper hangouts, inside jokes that make zero sense to anyone else, and all the small moments we haven't even had yet.\n\n" +
+      "Thank you for making the end of 2026 feel lighter, warmer, and way more exciting than I expected. I'm really glad I get to walk into the new year with you by my side.\n\n" +
+      "Happy New Year, Urjita. Here's to our very first chapter.";
+
+    const screens = [...document.querySelectorAll(".screen")];
+    const progress = document.getElementById("progress");
+    screens.forEach((_, idx) => {
+      const dot = document.createElement("div");
+      dot.className = "dot" + (idx === 0 ? " active" : "");
+      progress.appendChild(dot);
+    });
+    const dots = [...progress.children];
+
+    let current = 0;
+    let typed = false;
+    let typeTimer = null;
+
+    function goTo(index) {
+      if (index < 0 || index >= screens.length) return;
+      screens[current].classList.remove("active");
+      current = index;
+      screens[current].classList.add("active");
+      dots.forEach((d, i) => d.classList.toggle("active", i <= current));
+      burst(window.innerWidth / 2, window.innerHeight * 0.25);
+      if (current === 2 && !typed) {
+        typed = true;
+        typeWriter(LETTER, document.getElementById("letterText"));
+      }
+    }
+
+    document.getElementById("openBtn").addEventListener("click", () => goTo(1));
+    document.querySelectorAll("[data-next]").forEach((btn) => {
+      btn.addEventListener("click", () => goTo(current + 1));
+    });
+
+    const cardList = document.getElementById("cardList");
+    CARDS.forEach((item) => {
+      const el = document.createElement("div");
+      el.className = "flip-card";
+      const title = document.createElement("strong");
+      title.textContent = item.label;
+      const body = document.createElement("span");
+      body.textContent = "Tap to reveal";
+      el.append(title, body);
+      el.addEventListener("click", () => {
+        el.classList.add("open");
+        body.textContent = item.text;
+      });
+      cardList.appendChild(el);
+    });
+
+    function typeWriter(text, target) {
+      let i = 0;
+      target.textContent = "";
+      if (typeTimer) clearInterval(typeTimer);
+      typeTimer = setInterval(() => {
+        target.textContent += text.charAt(i);
+        i += 1;
+        target.scrollTop = target.scrollHeight;
+        if (i >= text.length) clearInterval(typeTimer);
+      }, 18);
+    }
+
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("pointerenter", dodge);
+    noBtn.addEventListener("click", dodge);
+
+    function dodge() {
+      const x = Math.floor(Math.random() * 140) - 70;
+      const y = Math.floor(Math.random() * 54) - 27;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    document.getElementById("yesBtn").addEventListener("click", () => {
+      document.getElementById("finalReply").textContent =
+        "Locked in. Happy New Year 2027, Urjita—let's go make those first photos.";
+      document.getElementById("loveBanner").classList.add("show");
+      document.getElementById("choiceRow").style.display = "none";
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          burst(
+            Math.random() * window.innerWidth,
+            Math.random() * window.innerHeight * 0.55
+          );
+        }, i * 220);
+      }
+    });
+
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    const particles = [];
+    const palette = ["#ffd166", "#ff6b95", "#72efdd", "#f7f6fb"];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function burst(x, y) {
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      for (let i = 0; i < 34; i++) {
+        const angle = (Math.PI * 2 * i) / 34;
+        const speed = 1.4 + Math.random() * 3.4;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    setInterval(() => {
+      burst(Math.random() * canvas.width, Math.random() * canvas.height * 0.5);
+    }, 1700);
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03;
+        p.alpha -= 0.014;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
